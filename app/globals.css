@@ -1,31 +1,72 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f6f3ec;
-  --surface: #fffdf8;
-  --foreground: #29241e;
-  --muted: #736a5e;
-  --border: #e3dbcd;
-  --accent: #8a4f2d;
-  --accent-hover: #743f22;
-  --danger: #a3322a;
+  --background: #080b08;
+  --sidebar: #0b0f0a;
+  --surface: #111711;
+  --surface-elevated: #171e15;
+  --accent: #c5f747;
+  --accent-secondary: #8dae38;
+  --foreground: #f5f7f0;
+  --muted: #92998b;
+  --line: #242b20;
+  --danger: #ff7a70;
+  --on-accent: #080b08;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-sidebar: var(--sidebar);
   --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-accent: var(--accent);
+  --color-accent-secondary: var(--accent-secondary);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
-  --color-line: var(--border);
-  --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
+  --color-line: var(--line);
   --color-danger: var(--danger);
-  --font-sans: var(--font-geist-sans), var(--font-bengali), system-ui, sans-serif;
-  --font-bengali: var(--font-bengali), var(--font-geist-sans), system-ui, sans-serif;
+  --color-on-accent: var(--on-accent);
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+.font-bengali {
+  font-family: var(--font-bengali), var(--font-geist-sans), system-ui, sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+button:not(:disabled),
+a[href],
+[role="button"]:not([aria-disabled="true"]),
+summary,
+select:not(:disabled),
+input[type="range"]:not(:disabled) {
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+input[type="range"] {
+  accent-color: var(--accent);
+}
+
+* {
+  scrollbar-color: var(--line) var(--background);
 }

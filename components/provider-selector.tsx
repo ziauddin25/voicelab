@@ -13,7 +13,7 @@ export function ProviderSelector({
 }) {
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor="provider-select" className="text-sm font-medium">
+      <label htmlFor="provider-select" className="text-xs font-medium uppercase tracking-wider text-muted">
         Provider
       </label>
       <select
@@ -21,7 +21,7 @@ export function ProviderSelector({
         value={value}
         onChange={(event) => onChange(event.target.value as TtsProvider)}
         disabled={providers.length === 0}
-        className="rounded-lg border border-line bg-surface px-3 py-2.5 text-sm outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20 disabled:opacity-60"
+        className="min-w-[180px] rounded-lg border border-line bg-surface-elevated px-3 py-2.5 text-sm text-foreground outline-none transition hover:border-accent-secondary focus:border-accent focus:ring-1 focus:ring-accent/15 disabled:opacity-60"
       >
         {providers.map((provider) => (
           <option key={provider.id} value={provider.id}>

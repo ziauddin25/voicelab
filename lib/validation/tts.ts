@@ -12,7 +12,7 @@ export const ttsRequestSchema = z.object({
     .trim()
     .min(1, "Enter some text to generate speech.")
     .max(MAX_TEXT_CHARS, `Text must be ${MAX_TEXT_CHARS} characters or fewer.`),
-  provider: z.enum(["elevenlabs", "sarvam", "custom"]).default("elevenlabs"),
+  provider: z.enum(["elevenlabs", "sarvam", "custom", "sarvam-custom"]).default("elevenlabs"),
   voiceId: z.string().trim().min(1).max(128),
   language: z.enum(["bn", "en"]),
   speed: z.number().min(ABSOLUTE_SPEED_MIN).max(ABSOLUTE_SPEED_MAX).default(1),

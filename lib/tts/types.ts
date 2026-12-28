@@ -1,4 +1,4 @@
-export type TtsProvider = "elevenlabs" | "sarvam" | "custom";
+export type TtsProvider = "elevenlabs" | "sarvam" | "custom" | "sarvam-custom";
 
 export type TtsProviderOption = {
   id: TtsProvider;
@@ -9,6 +9,7 @@ export type TtsProviderOption = {
   speedMin: number;
   speedMax: number;
   configured: boolean;
+  maxTextChars?: number;
   creditNotice: string;
 };
 
