@@ -15,7 +15,7 @@ const hindSiliguri = Hind_Siliguri({
 });
 
 export const metadata: Metadata = {
-  title: "My Voice Lab",
+  title: "Voice Lab",
   description: "Private Bangla and English text-to-speech studio.",
   robots: { index: false, follow: false },
 };
