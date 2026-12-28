@@ -19,7 +19,7 @@ export function StudioTopbar({
           <LogoMark className="h-8 w-8 shrink-0" />
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold tracking-tight text-foreground sm:text-base">
-              My Voice Lab
+              Voice Lab
             </p>
             <p className="text-[10px] uppercase tracking-[0.18em] text-muted">Voice Studio</p>
           </div>

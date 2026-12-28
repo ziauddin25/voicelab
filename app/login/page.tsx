@@ -20,7 +20,7 @@ export default async function LoginPage() {
       <div className="w-full max-w-sm rounded-2xl border border-line bg-surface p-8 shadow-[0_20px_60px_rgba(0,0,0,0.45)]">
         <div className="flex items-center gap-3">
           <LogoMark className="h-9 w-9" />
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">My Voice Lab</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground">Voice Lab</h1>
         </div>
         <p className="mt-3 text-sm text-muted">
           Private studio. Sign in to continue.

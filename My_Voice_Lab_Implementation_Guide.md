@@ -1,6 +1,6 @@
-# My Voice Lab --- Project Architecture & AI Agent Implementation Guide
+# Voice Lab --- Project Architecture & AI Agent Implementation Guide
 
-**Project:** My Voice Lab\
+**Project:** Voice Lab\
 **Purpose:** A private, single-owner Bangla + English text-to-speech
 studio powered by ElevenLabs.\
 **Owner:** Personal use only.\
@@ -275,7 +275,7 @@ tool after login. - Clear labels and generous text editor space. -
 Bangla-first interface labels are acceptable; support English text
 input.
 
-Main screen components: 1. Header: `My Voice Lab` and Logout. 2.
+Main screen components: 1. Header: Voice Lab` and Logout. 2.
 Language tabs: বাংলা / English. 3. Voice selector: only verified
 available voices. 4. Optional voice preview if a valid preview audio is
 available. 5. Large script textarea. 6. Character counter. 7. Speaking
