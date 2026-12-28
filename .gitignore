@@ -43,3 +43,6 @@ next-env.d.ts
 
 # custom voice clone cache
 /data/
+
+# local implementation guide
+My_Voice_Lab_Implementation_Guide.md

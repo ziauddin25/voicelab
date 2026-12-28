@@ -1,4 +1,4 @@
-# My Voice Lab
+# My Bad
 
 Private, single-owner Bangla + English text-to-speech studio powered by
 ElevenLabs or Sarvam AI (Bulbul preset voices and native voice cloning).
