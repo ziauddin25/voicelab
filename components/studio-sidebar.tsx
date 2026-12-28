@@ -48,7 +48,7 @@ export function StudioSidebar({
           mobileOpen ? "flex w-64" : "hidden"
         } ${collapsed ? "lg:w-[72px]" : "lg:w-60"}`}
       >
-        <div className="flex items-center justify-end border-b border-line px-4 py-3 lg:hidden">
+        <div className="flex items-center justify-end border-b border-line ps-4 py-3 lg:hidden">
           <button
             type="button"
             onClick={onCloseMobile}
@@ -59,7 +59,7 @@ export function StudioSidebar({
           </button>
         </div>
 
-        <nav className="flex flex-col gap-1 px-3 py-4 lg:pt-6">
+        <nav className="flex flex-col gap-1 px-6 py-4 lg:pt-6">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = view === item.id;
@@ -85,7 +85,7 @@ export function StudioSidebar({
           })}
         </nav>
 
-        <div className="mt-auto flex flex-col gap-3 border-t border-line p-3">
+        <div className="mt-auto flex flex-col gap-3 border-t border-line p-6">
           <div
             className={`rounded-lg border border-line bg-background px-3 py-2.5 ${
               collapsed ? "lg:hidden" : ""

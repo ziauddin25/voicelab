@@ -13,25 +13,18 @@ export function StudioTopbar({
   onToggleSidebar: () => void;
 }) {
   return (
-    <header className="sticky top-0 z-50 flex h-[57px] shrink-0 items-center justify-between gap-3 border-b border-line bg-sidebar/95 px-4 backdrop-blur sm:px-6 lg:px-8">
-      <div className="flex min-w-0 items-center gap-3">
-        <LogoMark className="h-8 w-8 shrink-0" />
-        <div className="min-w-0">
-          <p className="truncate text-sm font-semibold tracking-tight text-foreground sm:text-base">
-            My Voice Lab
-          </p>
-          <p className="text-[10px] uppercase tracking-[0.18em] text-muted">Voice Studio</p>
+    <header className="sticky top-0 z-50 flex h-[62px] shrink-0 items-center justify-between gap-3 border-b border-line bg-sidebar/95 backdrop-blur px-6">
+      <div className="flex max-w-[270px] w-full justify-between items-center gap-3">
+        <div className="flex items-center gap-3">
+          <LogoMark className="h-8 w-8 shrink-0" />
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold tracking-tight text-foreground sm:text-base">
+              My Voice Lab
+            </p>
+            <p className="text-[10px] uppercase tracking-[0.18em] text-muted">Voice Studio</p>
+          </div>
         </div>
-        {/* <button
-          type="button"
-          onClick={onToggleSidebar}
-          aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-          className="ml-1 shrink-0 rounded-lg border border-line p-1.5 text-muted transition hover:border-accent hover:text-accent"
-        >
-          <PanelLeftIcon className="h-4 w-4" />
-        </button> */}
-      </div>
-      <button
+        <button
           type="button"
           onClick={onToggleSidebar}
           aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
@@ -39,6 +32,7 @@ export function StudioTopbar({
         >
           <PanelLeftIcon className="h-4 w-4" />
         </button>
+      </div>
 
       <div className="flex items-center gap-2">
         <div className="hidden items-center gap-2 rounded-lg border border-line bg-surface px-3 py-1.5 sm:flex">
