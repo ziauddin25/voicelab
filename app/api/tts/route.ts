@@ -6,6 +6,11 @@ import { getConfigurationStatus, getEnvOrThrow } from "@/lib/config/env";
 import { synthesizeSpeech, UpstreamError } from "@/lib/elevenlabs/client";
 import { isSarvamModelSupported, sarvamLanguageCode } from "@/lib/sarvam/config";
 import { SarvamError, synthesizeSarvamSpeech } from "@/lib/sarvam/client";
+import {
+  listSarvamVoices,
+  SARVAM_CLONE_MAX_TEXT_CHARS,
+  synthesizeSarvamClonedSpeech,
+} from "@/lib/sarvam/voice-cloning";
 import { errorResponse, NO_STORE_HEADERS } from "@/lib/http/responses";
 import { getClientIp, isRateLimited } from "@/lib/security/rate-limit";
 import { getProviderEnvVars, getProviderOption } from "@/lib/tts/provider-config";
@@ -96,6 +101,29 @@ export async function POST(request: Request): Promise<Response> {
       return audioResponse(audio);
     }
 
+    if (provider === "sarvam-custom") {
+      if (text.length > SARVAM_CLONE_MAX_TEXT_CHARS) {
+        return errorResponse(
+          `Sarvam voice cloning accepts at most ${SARVAM_CLONE_MAX_TEXT_CHARS} characters per request.`,
+          400,
+        );
+      }
+
+      const apiKey = getEnvOrThrow("SARVAM_API_KEY");
+      const savedVoices = await listSarvamVoices(apiKey);
+      if (!savedVoices.some((voice) => voice.voiceId === voiceId)) {
+        return errorResponse("This Sarvam Custom Voice was not found in your Sarvam workspace.", 400);
+      }
+
+      const audio = await synthesizeSarvamClonedSpeech(apiKey, {
+        voiceId,
+        text,
+        languageCode: sarvamLanguageCode(language),
+        pace: speed,
+      });
+      return audioResponse(audio);
+    }
+
     if (provider === "sarvam") {
       const allowedVoice = SARVAM_VOICES.find((entry) => entry.voiceId === voiceId);
       if (!allowedVoice) {
@@ -155,7 +183,13 @@ export async function POST(request: Request): Promise<Response> {
     }
     if (error instanceof SarvamError) {
       const status =
-        error.status === 402 ? 402 : error.status === 429 ? 429 : error.status === 400 ? 400 : 502;
+        error.status === 402
+          ? 402
+          : error.status === 429
+            ? 429
+            : error.status === 400 || error.status === 422
+              ? 400
+              : 502;
       return errorResponse(error.message, status);
     }
     return errorResponse("Unable to generate speech right now.", 500);

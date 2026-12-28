@@ -11,10 +11,16 @@ import {
   SARVAM_PACE_MAX,
   SARVAM_PACE_MIN,
 } from "@/lib/sarvam/config";
+import { SARVAM_CLONE_MAX_TEXT_CHARS } from "@/lib/sarvam/voice-cloning";
 import type { TtsProvider, TtsProviderOption, TtsProviderOptions } from "@/lib/tts/types";
 
 export function isTtsProvider(value: unknown): value is TtsProvider {
-  return value === "elevenlabs" || value === "sarvam" || value === "custom";
+  return (
+    value === "elevenlabs" ||
+    value === "sarvam" ||
+    value === "custom" ||
+    value === "sarvam-custom"
+  );
 }
 
 function getSarvamModelId(): string {
@@ -36,6 +42,22 @@ export function getProviderOption(provider: TtsProvider): TtsProviderOption {
       configured: hasEnvVar("SARVAM_API_KEY") && supported,
       creditNotice:
         "Generation uses your Sarvam AI account quota. Personal, non-commercial use; review Sarvam AI's terms for your plan. Scripts and audio are not stored.",
+    };
+  }
+
+  if (provider === "sarvam-custom") {
+    return {
+      id: "sarvam-custom",
+      label: "Sarvam Custom Voice",
+      modelId: "instant-voice-cloning",
+      supportsBengali: true,
+      supportsSpeed: true,
+      speedMin: SARVAM_PACE_MIN,
+      speedMax: SARVAM_PACE_MAX,
+      configured: hasEnvVar("SARVAM_API_KEY"),
+      maxTextChars: SARVAM_CLONE_MAX_TEXT_CHARS,
+      creditNotice:
+        "Sarvam Instant Voice Cloning (beta) uses SARVAM_API_KEY, supports cross-lingual Bengali (bn-IN) and English (en-IN), and bills per character of generated text. Clone only your own voice or one you have explicit permission to use.",
     };
   }
 
@@ -75,6 +97,7 @@ export function getTtsProviderOptions(): TtsProviderOptions {
     getProviderOption("elevenlabs"),
     getProviderOption("sarvam"),
     getProviderOption("custom"),
+    getProviderOption("sarvam-custom"),
   ];
   const elevenLabs = providers[0];
   const sarvam = providers[1];
@@ -84,9 +107,13 @@ export function getTtsProviderOptions(): TtsProviderOptions {
 }
 
 export function getProviderEnvVars(provider: TtsProvider): EnvVar[] {
-  return provider === "sarvam" ? ["SARVAM_API_KEY"] : ["ELEVENLABS_API_KEY"];
+  return provider === "sarvam" || provider === "sarvam-custom"
+    ? ["SARVAM_API_KEY"]
+    : ["ELEVENLABS_API_KEY"];
 }
 
 export function getProviderApiKeyEnvVar(provider: TtsProvider): EnvVar {
-  return provider === "sarvam" ? "SARVAM_API_KEY" : "ELEVENLABS_API_KEY";
+  return provider === "sarvam" || provider === "sarvam-custom"
+    ? "SARVAM_API_KEY"
+    : "ELEVENLABS_API_KEY";
 }

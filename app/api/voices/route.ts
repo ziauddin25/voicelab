@@ -5,6 +5,8 @@ import { isAuthenticated } from "@/lib/auth/session";
 import { getConfigurationStatus, getEnvOrThrow } from "@/lib/config/env";
 import { listAvailableVoices, UpstreamError } from "@/lib/elevenlabs/client";
 import { isSarvamModelSupported } from "@/lib/sarvam/config";
+import { SarvamError } from "@/lib/sarvam/client";
+import { listSarvamManagedVoices } from "@/lib/sarvam/custom-voices-store";
 import { errorResponse, jsonResponse } from "@/lib/http/responses";
 import { getProviderEnvVars, getProviderOption, isTtsProvider } from "@/lib/tts/provider-config";
 
@@ -38,6 +40,30 @@ export async function GET(request: Request): Promise<Response> {
   const config = getConfigurationStatus(getProviderEnvVars(providerParam));
   if (!config.ok) {
     return errorResponse(config.message, 500);
+  }
+
+  if (providerParam === "sarvam-custom") {
+    try {
+      const voices = await listSarvamManagedVoices(getEnvOrThrow("SARVAM_API_KEY"));
+      return jsonResponse({
+        provider: providerParam,
+        voices,
+        discovered: [],
+        modelId: providerOption.modelId,
+        supportsBengali: providerOption.supportsBengali,
+        supportsSpeed: providerOption.supportsSpeed,
+        speedMin: providerOption.speedMin,
+        speedMax: providerOption.speedMax,
+        notice:
+          "Saved Sarvam cloned voices are fetched from GET /voices and support cross-lingual Bengali (bn-IN) and English (en-IN). Create and manage them in Custom Voice Manager.",
+      });
+    } catch (error) {
+      if (error instanceof SarvamError) {
+        const status = error.status === 402 ? 402 : error.status === 429 ? 429 : 502;
+        return errorResponse(error.message, status);
+      }
+      return errorResponse("Unable to load Sarvam custom voices right now.", 500);
+    }
   }
 
   if (providerParam === "sarvam") {

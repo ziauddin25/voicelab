@@ -48,7 +48,7 @@ export function LoginForm() {
           required
           value={password}
           onChange={(event) => setPassword(event.target.value)}
-          className="rounded-lg border border-line bg-background px-3 py-2.5 text-sm outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20"
+          className="rounded-lg border border-line bg-surface-elevated px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-accent focus:ring-1 focus:ring-accent/15"
         />
       </div>
       {error && (
@@ -59,7 +59,7 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={submitting || !password}
-        className="rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-white transition hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50"
+        className="rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-on-accent transition hover:bg-accent-secondary disabled:cursor-not-allowed disabled:opacity-50"
       >
         {submitting ? "Signing in…" : "Sign in"}
       </button>

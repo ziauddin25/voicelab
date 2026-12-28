@@ -30,7 +30,7 @@ export function VoiceSelector({
 
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor="voice-select" className="text-sm font-medium">
+      <label htmlFor="voice-select" className="text-xs font-medium uppercase tracking-wider text-muted">
         Voice
       </label>
       <select
@@ -38,11 +38,11 @@ export function VoiceSelector({
         value={value}
         onChange={(event) => onChange(event.target.value)}
         disabled={loading || voices.length === 0}
-        className="rounded-lg border border-line bg-surface px-3 py-2.5 text-sm outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20 disabled:opacity-60"
+        className="rounded-lg border border-line bg-surface-elevated px-3 py-2.5 text-sm text-foreground outline-none transition hover:border-accent-secondary focus:border-accent focus:ring-1 focus:ring-accent/15 disabled:opacity-60"
       >
         {voices.length === 0 ? (
           <option value="">
-            {loading ? "Loading voices…" : "No verified voices available"}
+            {loading ? "Loading voices…" : "No voices available"}
           </option>
         ) : (
           voices.map((voice) => (
